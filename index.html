@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Programming Problem Tracker</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; background-color: #f4f7f6; color: #333; }
+        h1 { text-align: center; color: #2c3e50; }
+        .stats { text-align: center; margin-bottom: 20px; font-weight: bold; }
+        table { width: 100%; border-collapse: collapse; background-color: #fff; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        th, td { border: 1px solid #ddd; padding: 8px; text-align: center; }
+        th { background-color: #34495e; color: white; }
+        td:nth-child(2) { text-align: left; }
+        tr:nth-child(even) { background-color: #f9f9f9; }
+        input[type="checkbox"] { transform: scale(1.2); cursor: pointer; }
+    </style>
+</head>
+<body>
+
+    <h1>Programming Problem Tracker</h1>
+    <div class="stats" id="stats">Loading progress...</div>
+    
+    <table id="tracker-table">
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Question</th>
+                <th>Python</th>
+                <th>C++</th>
+                <th>JavaScript</th>
+                <th>TypeScript</th>
+                <th>Java</th>
+            </tr>
+        </thead>
+        <tbody></tbody>
+    </table>
+
+    <script>
+        const questionsData = [
+            { id: 1, text: "Check if a number is positive/negative/zero" },
+            { id: 2, text: "Find maximum of two numbers" },
+            { id: 3, text: "Find maximum of three numbers" },
+            { id: 4, text: "Check if number is even or odd" },
+            { id: 5, text: "Check leap year" },
+            { id: 6, text: "Check if character is vowel/consonant" },
+            { id: 7, text: "Check if alphabet, digit, or special character" },
+            { id: 8, text: "Convert uppercase to lowercase and vice versa" },
+            { id: 9, text: "Check if triangle is valid (given sides)" },
+            { id: 10, text: "Calculate grade based on marks" },
+            { id: 11, text: "Check if profit or loss (given CP and SP)" },
+            { id: 12, text: "Check if person can vote (age>=18)" },
+            { id: 13, text: "Check if number is divisible by 5 and 11" },
+            { id: 14, text: "Check if triangle is equilateral/isosceles/scalene" },
+            { id: 15, text: "Check if character is alphabet or not" },
+            { id: 16, text: "Calculate electricity bill with slabs" },
+            { id: 17, text: "Check if coordinates lie on x/y axis or quadrant" },
+            { id: 18, text: "Check if quadratic equation has real roots" },
+            { id: 19, text: "Check if number is 1, 2, or 3 digit" },
+            { id: 20, text: "Check if number ends with 5" },
+            { id: 21, text: "Compare two strings equality" },
+            { id: 22, text: "Check if temperature is below freezing" },
+            { id: 23, text: "Check if point lies inside/outside circle" },
+            { id: 24, text: "Determine type of angle (acute/obtuse/right)" },
+            { id: 25, text: "Check if date is valid (dd/mm/yyyy)" },
+            { id: 26, text: "Check if time is valid (hh:mm:ss)" },
+            { id: 27, text: "Simple calculator (+,-,*,/)" },
+            { id: 28, text: "Check if number is multiple of 3 but not 5" },
+            { id: 29, text: "Check if three points are collinear" },
+            { id: 30, text: "Determine season from month number" },
+            { id: 31, text: "Find day of week using switch" },
+            { id: 32, text: "Calculate area based on shape choice" },
+            { id: 33, text: "ATM withdrawal validation (balance, limits)" },
+            { id: 34, text: "Calculate BMI and categorize" },
+            { id: 35, text: "Check triangle type by angles" },
+            { id: 36, text: "Calculate tax based on income slabs" },
+            { id: 37, text: "Check if number is positive even, positive odd, etc." },
+            { id: 38, text: "Determine type of triangle (right, acute, obtuse)" },
+            { id: 39, text: "Library fine calculation (late return)" },
+            { id: 40, text: "Check if quadrilateral is square/rectangle/rhombus" },
+            { id: 41, text: "Calculate discount based on purchase amount" },
+            { id: 42, text: "Determine wind speed category" },
+            { id: 43, text: "Check if year is leap and century year" },
+            { id: 44, text: "Calculate insurance premium by age/health" },
+            { id: 45, text: "Check if number is palindrome using if-else only" },
+            { id: 46, text: "Determine if number is increasing sequence digits" },
+            { id: 47, text: "Student scholarship eligibility" },
+            { id: 48, text: "Check if time is AM/PM and convert" },
+            { id: 49, text: "Determine if number is special (sum of digits > product)" },
+            { id: 50, text: "Validate password strength" },
+            { id: 51, text: "Check if number is within range AND prime" },
+            { id: 52, text: "Validate triangle AND check type" },
+            { id: 53, text: "Check if number is Armstrong using conditions only" },
+            { id: 54, text: "Loan eligibility (salary, age, credit score)" },
+            { id: 55, text: "Check if point inside rectangle AND circle" },
+            { id: 56, text: "Validate email format basics (@ and . present)" },
+            { id: 57, text: "Check if number is perfect square AND even" },
+            { id: 58, text: "Determine if number is power of two using logic" },
+            { id: 59, text: "Check if three numbers form Pythagorean triplet" },
+            { id: 60, text: "Validate IP address format (basic)" },
+            { id: 61, text: "Check if number is factorial number" },
+            { id: 62, text: "Determine if angles can form triangle AND type" },
+            { id: 63, text: "Check if number is Fibonacci number using conditions" },
+            { id: 64, text: "Validate phone number format" },
+            { id: 65, text: "Check if number is duck number" },
+            { id: 66, text: "Determine if number is mysterious (multiple conditions)" },
+            { id: 67, text: "Check if date is palindrome (ddmmyyyy)" },
+            { id: 68, text: "Validate Sudoku row (no repeats 1-9)" },
+            { id: 69, text: "Check if number is ugly number (factors 2,3,5 only)" },
+            { id: 70, text: "Determine if number is happy number (logic approach)" },
+            { id: 71, text: "Print numbers 1 to N" },
+            { id: 72, text: "Print even numbers 1 to N" },
+            { id: 73, text: "Print odd numbers 1 to N" },
+            { id: 74, text: "Print multiplication table" },
+            { id: 75, text: "Calculate sum of first N natural numbers" },
+            { id: 76, text: "Calculate factorial" },
+            { id: 77, text: "Print Fibonacci series" },
+            { id: 78, text: "Count digits in number" },
+            { id: 79, text: "Calculate sum of digits" },
+            { id: 80, text: "Reverse a number" },
+            { id: 81, text: "Check palindrome number" },
+            { id: 82, text: "Find power of number" },
+            { id: 83, text: "Print all factors of number" },
+            { id: 84, text: "Check prime number" },
+            { id: 85, text: "Print prime numbers 1 to N" },
+            { id: 86, text: "Find GCD of two numbers" },
+            { id: 87, text: "Find LCM of two numbers" },
+            { id: 88, text: "Print ASCII values A-Z" },
+            { id: 89, text: "Print all armstrong numbers 1-1000" },
+            { id: 90, text: "Calculate sum of series 1+2+3+...+N" },
+            { id: 91, text: "Calculate sum of series 1^2+2^2+3^2+...+N^2" },
+            { id: 92, text: "Print pyramid patterns (5 types)" },
+            { id: 93, text: "Print diamond pattern" },
+            { id: 94, text: "Print number patterns" },
+            { id: 95, text: "Print Floyd's triangle" },
+            { id: 96, text: "Print Pascal's triangle" },
+            { id: 97, text: "Convert binary to decimal" },
+            { id: 98, text: "Convert decimal to binary" },
+            { id: 99, text: "Check strong number" },
+            { id: 100, text: "Find perfect numbers in range" },
+            { id: 101, text: "Print numbers using while loop" },
+            { id: 102, text: "Find first and last digit of number" },
+            { id: 103, text: "Find product of digits" },
+            { id: 104, text: "Count frequency of digit in number" },
+            { id: 105, text: "Print digits in reverse (using while)" },
+            { id: 106, text: "Check palindrome using while" },
+            { id: 107, text: "Find Armstrong using while" },
+            { id: 108, text: "Calculate sum of even digits" },
+            { id: 109, text: "Calculate sum of odd digits" },
+            { id: 110, text: "Find factorial using while" },
+            { id: 111, text: "Reverse number using while" },
+            { id: 112, text: "Find power using while" },
+            { id: 113, text: "Check prime using while" },
+            { id: 114, text: "Find GCD using while (Euclidean)" },
+            { id: 115, text: "Print Fibonacci using while" },
+            { id: 116, text: "Binary to decimal using while" },
+            { id: 117, text: "Decimal to binary using while" },
+            { id: 118, text: "Check strong number using while" },
+            { id: 119, text: "Find LCM using while" },
+            { id: 120, text: "Find all divisors using while" },
+            { id: 121, text: "Menu driven calculator (do-while)" },
+            { id: 122, text: "ATM simulation (do-while)" },
+            { id: 123, text: "Guess the number game" },
+            { id: 124, text: "Input until negative (do-while)" },
+            { id: 125, text: "Sum until zero entered" },
+            { id: 126, text: "Find average until -1 entered" },
+            { id: 127, text: "Check if number is spy number" },
+            { id: 128, text: "Find automorphic numbers" },
+            { id: 129, text: "Check if number is magic number" },
+            { id: 130, text: "Find abundant numbers" },
+            { id: 131, text: "Print all prime factors" },
+            { id: 132, text: "Print prime numbers in range" },
+            { id: 133, text: "Print patterns with nested loops (10 variations)" },
+            { id: 134, text: "Print multiplication tables 1-10" },
+            { id: 135, text: "Find all pairs with given sum" },
+            { id: 136, text: "Find common factors of two numbers" },
+            { id: 137, text: "Print all combinations of two dice rolls" },
+            { id: 138, text: "Find co-prime numbers in range" },
+            { id: 139, text: "Print twin primes" },
+            { id: 140, text: "Print unique digit numbers" },
+            { id: 141, text: "Find perfect squares in range" },
+            { id: 142, text: "Print triangular numbers" },
+            { id: 143, text: "Find Pythagorean triplets in range" },
+            { id: 144, text: "Find factorial of all numbers 1 to N" },
+            { id: 145, text: "Print all palindrome numbers in range" },
+            { id: 146, text: "Find most frequent digit" },
+            { id: 147, text: "Check if number is twisted prime" },
+            { id: 148, text: "Find circular primes" },
+            { id: 149, text: "Print all permutations of digits (small)" },
+            { id: 150, text: "Find Kaprekar numbers" },
+            { id: 151, text: "Find second largest digit" },
+            { id: 152, text: "Find smallest digit in number" },
+            { id: 153, text: "Check if number is Disarium number" },
+            { id: 154, text: "Find Harshad numbers" },
+            { id: 155, text: "Check if number is pronic" },
+            { id: 156, text: "Find sunny numbers" },
+            { id: 157, text: "Find tech numbers" },
+            { id: 158, text: "Find neon numbers" },
+            { id: 159, text: "Find evil/odious numbers" },
+            { id: 160, text: "Find automorphic numbers" },
+            { id: 161, text: "Find factorial sum of digits" },
+            { id: 162, text: "Check if number is Keith number" },
+            { id: 163, text: "Print all Smith numbers" },
+            { id: 164, text: "Find golden ratio approximation" },
+            { id: 165, text: "Calculate e^x approximation" },
+            { id: 166, text: "Calculate sin(x) approximation" },
+            { id: 167, text: "Calculate general function approximation" },
+            { id: 168, text: "Generate random numbers until condition" },
+            { id: 169, text: "Find longest sequence in Collatz conjecture" },
+            { id: 170, text: "Calculate digital root" },
+            { id: 171, text: "Find multiplicative persistence" },
+            { id: 172, text: "Check if number is palindrome in binary" },
+            { id: 173, text: "Find happy numbers in range" },
+            { id: 174, text: "Find narcissistic numbers" },
+            { id: 175, text: "Find abundant/perfect/deficient classification" },
+            { id: 176, text: "Find amicable numbers" },
+            { id: 177, text: "Check if number is powerful" },
+            { id: 178, text: "Find Ruth-Aaron numbers" },
+            { id: 179, text: "Find lucky numbers" },
+            { id: 180, text: "Find polydivisible numbers" },
+            { id: 181, text: "Find self-descriptive numbers" },
+            { id: 182, text: "Find vampire numbers" },
+            { id: 183, text: "Find cyclic numbers" },
+            { id: 184, text: "Find Friedman numbers" },
+            { id: 185, text: "Find equidigital numbers" },
+            { id: 186, text: "Find economical numbers" },
+            { id: 187, text: "Find extravagant numbers" },
+            { id: 188, text: "Find frugal numbers" },
+            { id: 189, text: "Find wasteful numbers" },
+            { id: 190, text: "Find sublime numbers" },
+            { id: 191, text: "Find harmonic divisor numbers" },
+            { id: 192, text: "Find superperfect numbers" },
+            { id: 193, text: "Find untouchable numbers" },
+            { id: 194, text: "Find semiperfect numbers" },
+            { id: 195, text: "Find weird numbers" },
+            { id: 196, text: "Find aliquot sequence" },
+            { id: 197, text: "Find sociable numbers" },
+            { id: 198, text: "Find aspirant numbers" },
+            { id: 199, text: "Find transcendental numbers approximation" },
+            { id: 200, text: "Create your own number classification" }
+        ];
+
+        const languages = ["Python", "Cpp", "JavaScript", "TypeScript", "Java"];
+
+        function loadTracker() {
+            const tbody = document.querySelector("#tracker-table tbody");
+            tbody.innerHTML = "";
+            
+            let savedData = JSON.parse(localStorage.getItem("problemTrackerData")) || {};
+
+            questionsData.forEach(q => {
+                let row = document.createElement("tr");
+                let idCell = document.createElement("td");
+                idCell.textContent = q.id;
+                row.appendChild(idCell);
+
+                let textCell = document.createElement("td");
+                textCell.textContent = q.text;
+                row.appendChild(textCell);
+
+                languages.forEach(lang => {
+                    let cell = document.createElement("td");
+                    let checkbox = document.createElement("input");
+                    checkbox.type = "checkbox";
+                    
+                    let key = `${q.id}_${lang}`;
+                    checkbox.checked = savedData[key] || false;
+
+                    checkbox.addEventListener("change", () => {
+                        savedData[key] = checkbox.checked;
+                        localStorage.setItem("problemTrackerData", JSON.stringify(savedData));
+                        updateStats();
+                    });
+
+                    cell.appendChild(checkbox);
+                    row.appendChild(cell);
+                });
+
+                tbody.appendChild(row);
+            });
+            updateStats();
+        }
+
+        function updateStats() {
+            let savedData = JSON.parse(localStorage.getItem("problemTrackerData")) || {};
+            let totalPossible = questionsData.length * languages.length;
+            let completed = Object.values(savedData).filter(Boolean).length;
+            let percentage = ((completed / totalPossible) * 100).toFixed(1);
+            
+            document.getElementById("stats").textContent = 
+                `Total Completed: ${completed} / ${totalPossible} (${percentage}%)`;
+        }
+
+        window.onload = loadTracker;
+    </script>
+</body>
+</html>
